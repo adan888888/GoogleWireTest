@@ -1,9 +1,6 @@
 package main
 
 import (
-	"GoogleWireTest/biz"
-	"GoogleWireTest/dao"
-	"GoogleWireTest/service"
 	"fmt"
 )
 
@@ -11,12 +8,16 @@ import (
 // the <icon src="AllIcons.Actions.Execute"/> icon in the gutter and select the <b>Run</b> menu item from here.
 
 func main() {
-	daoService := dao.DaoService{}
-	bizService := biz.NewBizService(&daoService)
-	apiService := service.NewApiService(bizService)
+	// 使用 Wire 自动生成的依赖注入代码
+	apiService, err := InitializeApiService()
+	if err != nil {
+		fmt.Printf("初始化服务失败: %v\n", err)
+		return
+	}
 
 	list, err := apiService.GetStuList()
 	if err != nil {
+		fmt.Printf("获取学生列表失败: %v\n", err)
 		return
 	}
 	fmt.Println(list)
