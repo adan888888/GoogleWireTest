@@ -2,18 +2,18 @@ package biz
 
 import (
 	"GoogleWireTest/dao"
-	"GoogleWireTest/model"
+	"GoogleWireTest/dao/model"
 )
 
-type BizService struct {
-	d *dao.DaoService
+type BizStu struct {
+	d *dao.DaoStudentService
 }
 
-func NewBizService(service *dao.DaoService) *BizService {
-	return &BizService{
+func NewBizService(service *dao.DaoStudentService) *BizStu {
+	return &BizStu{
 		d: service,
 	}
 }
-func (b *BizService) GetStu() ([]model.Student, error) {
+func (b *BizStu) GetStu() ([]model.Student, error) {
 	return b.d.GetAllStu()
 }

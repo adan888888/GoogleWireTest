@@ -2,18 +2,18 @@ package service
 
 import (
 	"GoogleWireTest/biz"
-	"GoogleWireTest/model"
+	"GoogleWireTest/dao/model"
 )
 
-type ApiService struct {
-	b *biz.BizService
+type ApiStuService struct {
+	b *biz.BizStu
 }
 
-func NewApiService(biz *biz.BizService) *ApiService {
-	return &ApiService{
+func NewApiService(biz *biz.BizStu) *ApiStuService {
+	return &ApiStuService{
 		b: biz,
 	}
 }
-func (a *ApiService) GetStuList() ([]model.Student, error) {
+func (a *ApiStuService) GetStuList() ([]model.Student, error) {
 	return a.b.GetStu()
 }
